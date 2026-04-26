@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brandi's Skin Care Routine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6f1;
+    --blush: #e8c4b0;
+    --rose: #c4816a;
+    --deep: #2a1f1a;
+    --mid: #7a5c52;
+    --light: #f2ebe3;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: rgba(42,31,26,0.08);
+    --green: #7a9e7e;
+    --amber: #c4a46a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--deep); min-height: 100vh; padding-bottom: 60px; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; }
+  header { background: linear-gradient(135deg, #2a1f1a 0%, #5a3a30 50%, #7a5c52 100%); padding: 40px 24px 32px; position: relative; overflow: hidden; }
+  header::after { content: ''; position: absolute; bottom: -20px; left: 0; right: 0; height: 40px; background: var(--cream); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(232,196,176,0.15) 0%, transparent 70%); }
+  .header-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-eyebrow { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blush); opacity: 0.8; margin-bottom: 8px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--cream); line-height: 1.15; letter-spacing: 0.02em; }
+  h1 em { font-style: italic; color: var(--blush); }
+  .header-sub { font-size: 12px; color: rgba(250,246,241,0.5); margin-top: 10px; font-weight: 300; }
+  .container { max-width: 600px; margin: 0 auto; padding: 28px 16px 0; position: relative; z-index: 1; }
+  .progress-card { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid rgba(232,196,176,0.3); border-radius: 20px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .date-display { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--deep); }
+  .week-badge { background: var(--rose); color: white; font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.05em; }
+  .progress-label { font-size: 11px; color: var(--mid); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-bar-wrap { background: rgba(196,129,106,0.15); border-radius: 10px; height: 8px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blush), var(--rose)); border-radius: 10px; transition: width 0.6s ease; }
+  .day-nav { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .day-nav button { background: rgba(196,129,106,0.12); border: 1px solid rgba(196,129,106,0.25); color: var(--rose); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .day-nav button:hover { background: var(--rose); color: white; }
+  .day-nav .day-counter { flex: 1; text-align: center; font-size: 12px; color: var(--mid); }
+  .day-nav .day-counter strong { display: block; font-size: 15px; color: var(--deep); font-weight: 500; }
+  .completion-ring { text-align: center; padding: 20px 0 10px; }
+  .ring-wrap { position: relative; width: 90px; height: 90px; margin: 0 auto 10px; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-pct { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--deep); line-height: 1; }
+  .ring-label { font-size: 9px; color: var(--mid); letter-spacing: 0.1em; text-transform: uppercase; }
+  .completion-msg { font-size: 16px; color: var(--mid); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .tab-wrap { display: flex; background: var(--light); border-radius: 14px; padding: 4px; margin-bottom: 18px; gap: 4px; }
+  .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 10px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--mid); transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .tab-btn.active { background: white; color: var(--deep); box-shadow: 0 2px 10px var(--shadow); }
+  .routine-section { display: none; }
+  .routine-section.active { display: block; }
+  .section-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mid); margin-bottom: 12px; padding-left: 4px; }
+  .cleanser-toggle { background: var(--light); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+  .cleanser-toggle-label { font-size: 11px; color: var(--mid); margin-bottom: 8px; letter-spacing: 0.03em; }
+  .cleanser-options { display: flex; gap: 8px; }
+  .cleanser-opt { flex: 1; padding: 8px 10px; border-radius: 10px; border: 1.5px solid rgba(196,129,106,0.2); background: white; cursor: pointer; font-size: 11px; font-family: 'DM Sans', sans-serif; color: var(--mid); transition: all 0.2s; text-align: center; line-height: 1.4; }
+  .cleanser-opt.selected { border-color: var(--rose); background: rgba(196,129,106,0.08); color: var(--deep); font-weight: 500; }
+  .cleanser-opt strong { display: block; font-size: 10px; color: var(--rose); margin-bottom: 2px; }
+  .step-card { background: white; border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 12px var(--shadow); transition: all 0.25s; cursor: pointer; border: 1.5px solid transparent; position: relative; overflow: hidden; }
+  .step-card:hover { transform: translateY(-1px); box-shadow: 0 4px 18px var(--shadow); }
+  .step-card.checked { background: linear-gradient(135deg, #f9f4ef, #fff); border-color: rgba(196,129,106,0.25); }
+  .step-card.locked { opacity: 0.42; cursor: default; pointer-events: none; }
+  .step-card.locked::after { content: '🔒'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--light); color: var(--mid); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.25s; }
+  .step-card.checked .step-num { background: var(--rose); color: white; }
+  .step-info { flex: 1; min-width: 0; }
+  .step-name { font-size: 14px; font-weight: 500; color: var(--deep); margin-bottom: 2px; line-height: 1.3; }
+  .step-card.checked .step-name { text-decoration: line-through; color: var(--mid); }
+  .step-detail { font-size: 11px; color: var(--mid); line-height: 1.4; }
+  .step-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+  .tag-daily { background: rgba(122,158,126,0.15); color: var(--green); }
+  .tag-weekly { background: rgba(196,164,106,0.15); color: var(--amber); }
+  .tag-optional { background: rgba(196,129,106,0.12); color: var(--rose); }
+  .intro-card { background: linear-gradient(135deg, #2a1f1a, #4a2f25); border-radius: 20px; padding: 22px; margin-bottom: 16px; color: white; position: relative; overflow: hidden; }
+  .intro-card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(232,196,176,0.1) 0%, transparent 70%); }
+  .intro-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 4px; color: var(--blush); }
+  .intro-sub { font-size: 11px; opacity: 0.6; margin-bottom: 16px; }
+  .week-list { list-style: none; }
+  .week-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .week-item:last-child { border-bottom: none; }
+  .week-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blush); margin-top: 5px; flex-shrink: 0; opacity: 0.4; }
+  .week-item.current-week .week-dot { opacity: 1; background: var(--rose); box-shadow: 0 0 8px rgba(196,129,106,0.6); }
+  .week-item.current-week .week-label { color: var(--blush); }
+  .week-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); min-width: 70px; margin-top: 2px; }
+  .week-products { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+  .notes-card { background: var(--light); border-radius: 16px; padding: 16px; margin-top: 8px; margin-bottom: 20px; }
+  .notes-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: var(--deep); margin-bottom: 10px; }
+  .note-item { font-size: 12px; color: var(--mid); padding: 6px 0; border-bottom: 1px solid rgba(196,129,106,0.12); line-height: 1.5; display: flex; gap: 8px; }
+  .note-item:last-child { border-bottom: none; }
+  .note-item::before { content: '—'; color: var(--blush); flex-shrink: 0; }
+  .reset-btn { display: block; width: 100%; margin-top: 20px; padding: 14px; background: var(--deep); color: var(--cream); border: none; border-radius: 14px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; }
+  .reset-btn:hover { background: var(--rose); }
+  @keyframes checkPop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .step-card.pop { animation: checkPop 0.3s ease; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="header-eyebrow">Glass Skin Protocol</p>
+    <h1>Brandi's<br><em>Skin Care Routine</em></h1>
+    <p class="header-sub">Glass skin protocol · fragrance-free · v4</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="progress-card">
+    <div class="progress-top">
+      <div class="date-display" id="dateDisplay">Day 1</div>
+      <div class="week-badge" id="weekBadge">Week 1</div>
+    </div>
+    <div class="progress-label">
+      <span>10-Week Journey</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="day-nav">
+      <button onclick="changeDay(-1)">‹</button>
+      <div class="day-counter">
+        <strong id="dayCounter">Day 1 of 70</strong>
+        <span id="dayDate"></span>
+      </div>
+      <button onclick="changeDay(1)">›</button>
+    </div>
+  </div>
+
+  <div class="completion-ring">
+    <div class="ring-wrap">
+      <svg width="90" height="90" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(196,129,106,0.12)" stroke-width="7"/>
+        <circle cx="45" cy="45" r="38" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" id="ringCircle"/>
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e8c4b0"/>
+            <stop offset="100%" stop-color="#c4816a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="ring-text">
+        <span class="ring-pct" id="ringPct">0%</span>
+        <span class="ring-label">today</span>
+      </div>
+    </div>
+    <div class="completion-msg" id="completionMsg">Start your routine ✦</div>
+  </div>
+
+  <div class="tab-wrap">
+    <button class="tab-btn active" onclick="switchTab('am')" id="tab-am"><span>☀️</span> Morning</button>
+    <button class="tab-btn" onclick="switchTab('pm')" id="tab-pm"><span>🌙</span> Evening</button>
+    <button class="tab-btn" onclick="switchTab('schedule')" id="tab-schedule"><span>📅</span> Schedule</button>
+  </div>
+
+  <!-- AM -->
+  <div class="routine-section active" id="section-am">
+    <p class="section-label">Morning Routine</p>
+    <div class="cleanser-toggle">
+      <div class="cleanser-toggle-label">Step 1 · Pick your cleanser based on how skin feels this morning</div>
+      <div class="cleanser-options">
+        <div class="cleanser-opt selected" id="am-cleanser-foaming" onclick="selectCleanser('am','foaming')">
+          <strong>Oily / normal</strong>Glucoside Gentle Foaming Cleanser
+        </div>
+        <div class="cleanser-opt" id="am-cleanser-cream" onclick="selectCleanser('am','cream')">
+          <strong>Dry / tight</strong>Glycolipid Cream Cleanser
+        </div>
+      </div>
+    </div>
+    <div id="am-steps"></div>
+    <div class="notes-card">
+      <h4>Morning Notes</h4>
+      <div class="note-item">Both cleansers are fragrance-free. Pick based on how your skin feels that morning.</div>
+      <div class="note-item">Niacinamide goes first — it penetrates deeper than snail mucin and needs direct skin contact.</div>
+      <div class="note-item">Snail mucin after niacinamide — it forms a protective layer that locks everything underneath in.</div>
+      <div class="note-item">Apply HA to slightly damp skin for maximum plumping effect.</div>
+      <div class="note-item">Vitamin C before moisturizer. Let it absorb 60 seconds before the next step.</div>
+      <div class="note-item">SPF is last and non-negotiable. AHA, retinoid, and vitamin C all increase photosensitivity.</div>
+      <div class="note-item">Juvia's Place Peptide Power Glass Balm is a lip gloss — wear it for the Euphoria look, not as a skincare step.</div>
+    </div>
+  </div>
+
+  <!-- PM -->
+  <div class="routine-section" id="section-pm">
+    <p class="section-label">Evening Routine</p>
+    <div id="pm-step-balm"></div>
+    <div class="cleanser-toggle">
+      <div class="cleanser-toggle-label">Step 2 · Second cleanse after balm</div>
+      <div class="cleanser-options">
+        <div class="cleanser-opt selected" id="pm-cleanser-foaming" onclick="selectCleanser('pm','foaming')">
+          <strong>Default / oily</strong>Glucoside Gentle Foaming Cleanser
+        </div>
+        <div class="cleanser-opt" id="pm-cleanser-cream" onclick="selectCleanser('pm','cream')">
+          <strong>Dry / sensitive</strong>Glycolipid Cream Cleanser
+        </div>
+      </div>
+    </div>
+    <div id="pm-steps"></div>
+    <div class="notes-card">
+      <h4>Evening Notes · <strong id="nightTypeLabel" style="color:var(--rose)"></strong></h4>
+      <div class="note-item">Always double cleanse PM. Balm on dry skin first, emulsify, then second cleanse.</div>
+      <div class="note-item">AHA night (Sat): peel on bare dry skin → 10 min → rinse → snail mucin → moisturizer only. All other steps auto-lock.</div>
+      <div class="note-item">Retinoid nights (Mon/Thu): niacinamide → snail mucin → wait for full absorption → retinoid → azelaic → moisturizer.</div>
+      <div class="note-item">Glycolic night (Tue): apply after cleansing, before serums. Full serum routine follows normally.</div>
+      <div class="note-item">Rest nights (Wed/Fri/Sun): hydration only, no actives. Barrier repair happens on these nights.</div>
+    </div>
+  </div>
+
+  <!-- Schedule -->
+  <div class="routine-section" id="section-schedule">
+    <div class="intro-card">
+      <h3>10-Week Intro Schedule</h3>
+      <p class="intro-sub">Add actives slowly to protect your barrier and track what works</p>
+      <ul class="week-list" id="weekList"></ul>
+    </div>
+    <div class="notes-card">
+      <h4>Why this order matters</h4>
+      <div class="note-item">Snail mucin starts week 1 — it's a gentle repair ingredient, zero irritation risk, actively supports your recovering barrier from day one.</div>
+      <div class="note-item">Retinoid is introduced at week 5 because it needs a conditioned, well-hydrated barrier to work without causing irritation.</div>
+      <div class="note-item">AHA peel comes last — it's the most aggressive exfoliant in your stack and requires an established routine underneath it.</div>
+      <div class="note-item">If your skin reacts to any new step, pull back one week and retry. No rushing.</div>
+      <div class="note-item">Dermaplaning can be considered around week 10-12 once barrier is fully established.</div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetDay()">Reset Today's Checks</button>
+  <button class="reset-btn" style="margin-top:8px;background:var(--mid);font-size:11px;" onclick="resetStartDate()">Reset Start Date to Today</button>
+</div>
+
+<script>
+// Version bump clears stale cache
+const APP_VERSION = '3';
+try {
+  if (localStorage.getItem('brandi_version') !== APP_VERSION) {
+    const startDate = localStorage.getItem('brandi_start_date');
+    const savedDay = localStorage.getItem('brandi_current_day');
+    localStorage.clear();
+    if (startDate) localStorage.setItem('brandi_start_date', startDate);
+    if (savedDay) localStorage.setItem('brandi_current_day', savedDay);
+    localStorage.setItem('brandi_version', APP_VERSION);
+  }
+} catch {}
+
+// Persist start date
+let START_DATE;
+try {
+  const saved = localStorage.getItem('brandi_start_date');
+  if (saved) {
+    START_DATE = new Date(saved);
+  } else {
+    START_DATE = new Date();
+    START_DATE.setHours(0,0,0,0);
+    localStorage.setItem('brandi_start_date', START_DATE.toISOString());
+  }
+} catch {
+  START_DATE = new Date();
+  START_DATE.setHours(0,0,0,0);
+}
+
+const AM_STEPS = [
+  { id:'am_niacinamide', num:2, name:'Niacinamide 10% + Zinc 1% Serum', detail:'The Ordinary · first serum · penetrates deepest, needs direct skin contact', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+  { id:'am_snailmucin', num:3, name:'COSRX Snail Mucin 96 Essence', detail:'After niacinamide · pat gently · seals and protects everything underneath', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+  { id:'am_ha', num:4, name:'Hyaluronic Acid 2% + B5 Serum', detail:'The Ordinary · apply to slightly damp skin for max plumping', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+  { id:'am_peptide', num:5, name:'Multi-Peptide + HA Serum for Firmness', detail:'The Ordinary · anti-aging and elasticity · layer after HA', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+  { id:'am_vitc', num:6, name:'Multi-Antioxidant Vitamin C Serum', detail:'The Ordinary · AM only · wait 60 sec then layer next product', tag:'daily', tagLabel:'AM only', unlockWeek:1 },
+  { id:'am_itcream', num:7, name:'IT Cosmetics Confidence in a Cream', detail:'Barrier moisturizer · use until finished, then swap to Ordinary NMF', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+  { id:'am_spf', num:8, name:'Clinique Moisture Surge SPF 25', detail:'Last AM step · always · non-negotiable with these actives', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+];
+
+const PM_BALM = { id:'pm_balm', num:1, name:'Banila Co Clean It Zero Cleansing Balm', detail:'First cleanse · dry skin · massage in · emulsify with water · rinse', tag:'daily', tagLabel:'Daily', unlockWeek:1 };
+
+const PM_STEPS = [
+  { id:'pm_aha', num:3, name:'AHA 30% + BHA 2% Peeling Solution', detail:'SAT ONLY · bare dry skin after cleanse · 10 min · rinse · then snail mucin + moisturizer only', tag:'weekly', tagLabel:'Sat only', unlockWeek:1, ahaStep:true },
+  { id:'pm_glycolic', num:3, name:'Tula Secret Solution Pro Glycolic Toner', detail:'TUE ONLY · after cleanse, before serums', tag:'weekly', tagLabel:'Tue only', unlockWeek:1 },
+  { id:'pm_niacinamide', num:4, name:'Niacinamide 10% + Zinc 1% Serum', detail:'The Ordinary · first serum · not on AHA or glycolic nights', tag:'daily', tagLabel:'Daily', unlockWeek:1, ahaLocked:true, glycolicLocked:true },
+  { id:'pm_snailmucin', num:5, name:'COSRX Snail Mucin 96 Essence', detail:'After niacinamide · on retinoid nights sandwich before + after retinoid · on AHA night use after rinsing peel', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+  { id:'pm_ha', num:6, name:'Hyaluronic Acid 2% + B5 Serum', detail:'The Ordinary · slightly damp skin · not on AHA peel night', tag:'daily', tagLabel:'Daily', unlockWeek:1, ahaLocked:true },
+  { id:'pm_peptide', num:7, name:'Multi-Peptide + HA Serum for Firmness', detail:'The Ordinary · layer after HA · not on AHA peel night', tag:'daily', tagLabel:'Daily', unlockWeek:1, ahaLocked:true },
+  { id:'pm_retinoid', num:8, name:'Granactive Retinoid 2% Emulsion', detail:'MON/THU ONLY · after snail mucin · wait for full absorption first', tag:'weekly', tagLabel:'Mon/Thu', unlockWeek:1 },
+  { id:'pm_azelaic', num:9, name:'Azelaic Acid Suspension 10% Cream', detail:'The Ordinary · after serums, before moisturizer · not on AHA peel night', tag:'daily', tagLabel:'Daily', unlockWeek:1, ahaLocked:true },
+  { id:'pm_moisturizer', num:10, name:'Natural Moisturizing Factors + HA Moisturizer', detail:'The Ordinary · always last step · seals entire routine', tag:'daily', tagLabel:'Daily', unlockWeek:1 },
+];
+
+const WEEK_SCHEDULE = [
+  { week:1, label:'Weeks 1–2', products:'Both cleansers · Cleansing balm · Niacinamide · Snail Mucin · IT Cream · SPF · Glass Balm · NMF Moisturizer' },
+  { week:2, label:'Weeks 3–4', products:'Add Hyaluronic Acid 2% + B5 · Add Glycolic Toner (3x/wk, not with other actives)' },
+  { week:3, label:'Week 5', products:'Add Multi-Peptide Serum · Add Vitamin C (AM only)' },
+  { week:4, label:'Week 6', products:'Skin check — is barrier stable? Redness calming? Adjust frequency as needed.' },
+  { week:5, label:'Week 7', products:'Add Granactive Retinoid 2% — Mon/Thu nights only' },
+  { week:6, label:'Week 8', products:'Add Azelaic Acid · Increase retinoid to 2x per week if no reaction' },
+  { week:7, label:'Week 9', products:'Increase retinoid to 3x per week if tolerating well' },
+  { week:8, label:'Week 10', products:'Add AHA 30% + BHA 2% Peel — 1x per week to start · NEVER same night as retinoid' },
+  { week:9, label:'Week 11+', products:'Increase AHA peel to 2x per week if tolerating well' },
+  { week:10, label:'Week 12+', products:'Full routine active · Consider dermaplaning now that barrier is established' },
+];
+
+let currentDay;
+try {
+  const saved = localStorage.getItem('brandi_current_day');
+  currentDay = saved ? Math.max(1, Math.min(70, parseInt(saved, 10))) : 1;
+  if (isNaN(currentDay)) currentDay = 1;
+} catch {
+  currentDay = 1;
+}
+let checks = {};
+
+function storageKey() { return `brandi_checks_day${currentDay}`; }
+function loadChecks() { try { checks = JSON.parse(localStorage.getItem(storageKey()) || '{}'); } catch { checks = {}; } }
+function saveChecks() { try { localStorage.setItem(storageKey(), JSON.stringify(checks)); } catch {} }
+function currentWeek() { return Math.min(10, Math.ceil(currentDay / 7)); }
+
+function nightType() {
+  const d = new Date(START_DATE);
+  d.setDate(d.getDate() + currentDay - 1);
+  const dow = d.getDay(); // 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+  if (dow === 1 || dow === 4) return 'retinoid';
+  if (dow === 6) return 'aha';
+  if (dow === 2) return 'glycolic';
+  return 'rest';
+}
+
+function isNightLocked(stepId) {
+  if (!stepId.startsWith('pm_')) return false;
+  const night = nightType();
+  if (stepId === 'pm_retinoid') return night !== 'retinoid';
+  if (stepId === 'pm_aha') return night !== 'aha';
+  if (stepId === 'pm_glycolic') return night !== 'glycolic';
+  // On AHA night, lock all ahaLocked steps
+  if (night === 'aha') {
+    const step = PM_STEPS.find(s => s.id === stepId);
+    if (step && step.ahaLocked) return true;
+  }
+  // On glycolic night, lock all glycolicLocked steps
+  if (night === 'glycolic') {
+    const step = PM_STEPS.find(s => s.id === stepId);
+    if (step && step.glycolicLocked) return true;
+  }
+  return false;
+}
+
+function nightLabel(stepId) {
+  if (stepId === 'pm_retinoid') return 'retinoid nights (Mon/Thu)';
+  if (stepId === 'pm_aha') return 'AHA night (Sat)';
+  if (stepId === 'pm_glycolic') return 'glycolic night (Tue)';
+  return '';
+}
+
+function selectCleanser(session, type) {
+  document.getElementById(`${session}-cleanser-foaming`).classList.toggle('selected', type === 'foaming');
+  document.getElementById(`${session}-cleanser-cream`).classList.toggle('selected', type === 'cream');
+  try { localStorage.setItem(`brandi_cleanser_${session}`, type); } catch {}
+}
+
+function loadCleanserPrefs() {
+  ['am','pm'].forEach(s => {
+    try { selectCleanser(s, localStorage.getItem(`brandi_cleanser_${s}`) || 'foaming'); } catch {}
+  });
+}
+
+function makeCard(step, allSteps) {
+  const nightLocked = isNightLocked(step.id);
+  const locked = nightLocked;
+  const checked = !!checks[step.id];
+  const card = document.createElement('div');
+  card.className = `step-card${checked ? ' checked' : ''}${locked ? ' locked' : ''}`;
+  card.dataset.id = step.id;
+  if (!locked) card.onclick = () => toggleStep(step.id, allSteps);
+  const lockNote = nightLocked ? ` · ${nightLabel(step.id)} only` : '';
+  card.innerHTML = `
+    <div class="step-num">${checked ? '✓' : step.num}</div>
+    <div class="step-info">
+      <div class="step-name">${step.name}</div>
+      <div class="step-detail">${step.detail}${lockNote}</div>
+    </div>
+    ${!locked ? `<span class="step-tag tag-${step.tag}">${step.tagLabel}</span>` : ''}
+  `;
+  return card;
+}
+
+function renderSteps(steps, containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  steps.forEach(step => container.appendChild(makeCard(step, steps)));
+}
+
+function renderBalmCard() {
+  const container = document.getElementById('pm-step-balm');
+  container.innerHTML = '';
+  container.appendChild(makeCard(PM_BALM, [PM_BALM, ...PM_STEPS]));
+}
+
+function toggleStep(id, steps) {
+  checks[id] = !checks[id];
+  saveChecks();
+  const card = document.querySelector(`[data-id="${id}"]`);
+  if (card) {
+    card.classList.toggle('checked', checks[id]);
+    card.classList.add('pop');
+    setTimeout(() => card.classList.remove('pop'), 300);
+    const step = [...AM_STEPS, PM_BALM, ...PM_STEPS].find(s => s.id === id);
+    const num = card.querySelector('.step-num');
+    if (num) num.textContent = checks[id] ? '✓' : step.num;
+    const name = card.querySelector('.step-name');
+    if (name) name.style.textDecoration = checks[id] ? 'line-through' : '';
+  }
+  updateCompletion();
+}
+
+function updateCompletion() {
+  const allSteps = [...AM_STEPS, PM_BALM, ...PM_STEPS];
+  const availableSteps = allSteps.filter(s => !isNightLocked(s.id));
+  const total = availableSteps.length;
+  const done = availableSteps.filter(s => checks[s.id]).length;
+  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+  document.getElementById('ringPct').textContent = pct + '%';
+  document.getElementById('ringCircle').style.strokeDashoffset = 238.76 - (pct / 100) * 238.76;
+  const msgs = ['Start your routine ✦','Getting started ✦','Building momentum ✦','Halfway there ✦','Almost done ✦','Routine complete ✦ Glass skin incoming'];
+  const idx = pct === 0 ? 0 : pct < 25 ? 1 : pct < 50 ? 2 : pct < 75 ? 3 : pct < 100 ? 4 : 5;
+  document.getElementById('completionMsg').textContent = msgs[idx];
+}
+
+function updateDayDisplay() {
+  const week = currentWeek();
+  const d = new Date(START_DATE);
+  d.setDate(d.getDate() + currentDay - 1);
+  const dateStr = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  document.getElementById('dateDisplay').textContent = `Day ${currentDay}`;
+  document.getElementById('weekBadge').textContent = `Week ${week}`;
+  document.getElementById('dayCounter').textContent = `Day ${currentDay} of 70`;
+  document.getElementById('dayDate').textContent = dateStr;
+  const pct = Math.round((currentDay / 70) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function renderWeekSchedule() {
+  const week = currentWeek();
+  const list = document.getElementById('weekList');
+  list.innerHTML = '';
+  WEEK_SCHEDULE.forEach(item => {
+    const li = document.createElement('li');
+    li.className = `week-item${item.week === week ? ' current-week' : ''}`;
+    li.innerHTML = `<div class="week-dot"></div><div><div class="week-label">${item.label}</div><div class="week-products">${item.products}</div></div>`;
+    list.appendChild(li);
+  });
+}
+
+function render() {
+  loadChecks();
+  loadCleanserPrefs();
+  updateDayDisplay();
+  renderBalmCard();
+  renderSteps(AM_STEPS, 'am-steps');
+  renderSteps(PM_STEPS, 'pm-steps');
+  renderWeekSchedule();
+  updateCompletion();
+  const nl = document.getElementById('nightTypeLabel');
+  if (nl) {
+    const n = nightType();
+    const labels = { retinoid:'Retinoid Night (Mon/Thu)', aha:'AHA Peel Night (Sat) — simplified routine', glycolic:'Glycolic Toner Night (Tue)', rest:'Rest Night — hydration only' };
+    nl.textContent = labels[n];
+  }
+}
+
+function changeDay(dir) {
+  const next = currentDay + dir;
+  if (next < 1 || next > 70) return;
+  currentDay = next;
+  try { localStorage.setItem('brandi_current_day', currentDay); } catch {}
+  render();
+}
+
+function switchTab(tab) {
+  ['am','pm','schedule'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+    document.getElementById(`section-${t}`).classList.toggle('active', t === tab);
+  });
+}
+
+function resetDay() {
+  if (confirm('Reset all checks for today?')) { checks = {}; saveChecks(); render(); }
+}
+
+function resetStartDate() {
+  if (confirm('Reset start date to today? This will set Day 1 to today.')) {
+    try {
+      const newStart = new Date();
+      newStart.setHours(0,0,0,0);
+      localStorage.setItem('brandi_start_date', newStart.toISOString());
+      localStorage.setItem('brandi_current_day', '1');
+      START_DATE.setTime(newStart.getTime());
+    } catch {}
+    currentDay = 1;
+    render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
